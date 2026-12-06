@@ -1,0 +1,9 @@
+Questions
+1. What is the difference between PRIVATE, PUBLIC, and INTERFACE in CMake target usage requirements?
+
+PRIVATE: is used whenever we want the settings or flags to be used only
+for the current target and not to any target that links to it. PUBLIC is used whenever we want the dependencies to be used for the current target and also for any target that links to it. INTERFACE is used whenever we want the dependencies to be used only for any target that links to it.
+PUBLIC : is used whenever we want current flags to be propagate to any one
+that depends on our current target.
+INTERFACE: is used in case our current flags defined in the current target
+however those are not applied on the current target but on anyone that depends on the current target inherits those .

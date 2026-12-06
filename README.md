@@ -4,6 +4,7 @@ It is going to be built step by step, starting with a simple key-value store and
 ## CMAKE REQUIREMENTS
 * CMake version 3.24 or higher
 * C++20 compatible compiler
+* Supported compilers: Clang, AppleClang, GNU
 
 ## Build Instructions
 1. Clone the repository:

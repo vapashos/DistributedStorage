@@ -5,4 +5,11 @@ set (CMAKE_CXX_STANDARD 20)
 set (CMAKE_CXX_STANDARD_REQUIRED ON)
 set (CMAKE_CXX_EXTENSIONS OFF)
 
+# define list of allowable compilers otherwise throw an error
+set (allowed_compilers "Clang" "AppleClang" "GNU")
+if(NOT CMAKE_CXX_COMPILER_ID IN_LIST allowed_compilers)
+    message(FATAL_ERROR "Unsupported compiler: ${CMAKE_CXX_COMPILER_ID}. Supported compilers are: ${allowed_compilers}")
+endif()
+
+include(cmake/CompilerOptions.cmake)
 add_subdirectory(src)
