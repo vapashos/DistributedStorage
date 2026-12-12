@@ -15,5 +15,12 @@ needs
 We need to always keep in mind to link with them together granularly
 even if we always want to keep them combined.
 3.If our future KVStore libary exposes public headers that require C++20, should it link compiler_standard_20 using PRIVATE,PUBLIC, or INTERFACE? Why?
-In that case i would prefere using PRIVATE in order to not propagate that dependency to
-the users of our library.
+In that case i would prefer using PUBLIC in order to enforce users to be aligned with my supported standard
+
+Q1: If KVStore uses C++20 features exclusively inside its .cpp files, while its public headers are compatible with C++17, which visibility should we use and why?
+In that case i would prefer using PRIVATE for compiler standard 20 so that users of my library to not be
+force to use C++20. Then i would have to take care of my public headers, i would create a separate target for C++17 version
+and link towards that using PUBLIC mode.
+Q2: What potential problems could arise if KVStore links compiler_warnings using PUBLIC, especially when ENABLE_WARNINGS_AS_ERRORS is enabled?
+That could possibly cause compilation errors in code that links with KVStore since the warnings would be treated as
+errors in their code base since with PUBLIC they will inherit that setting.
