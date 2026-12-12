@@ -7,3 +7,13 @@ PUBLIC : is used whenever we want current flags to be propagate to any one
 that depends on our current target.
 INTERFACE: is used in case our current flags defined in the current target
 however those are not applied on the current target but on anyone that depends on the current target inherits those .
+
+1. What advantage do we gain by keeping these two INTERFACE libraries separated.
+Our options are more modular in nature, allowing us to apply each one separately on new targets based on our
+needs
+2. What disadvantage does this approach introduce?
+We need to always keep in mind to link with them together granularly
+even if we always want to keep them combined.
+3.If our future KVStore libary exposes public headers that require C++20, should it link compiler_standard_20 using PRIVATE,PUBLIC, or INTERFACE? Why?
+In that case i would prefere using PRIVATE in order to not propagate that dependency to
+the users of our library.
