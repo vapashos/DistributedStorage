@@ -1,0 +1,48 @@
+B.3
+Question 2 - Target specific compiler options
+Why is target_compile_options preferable to global add_compile_options() in a modular project?
+target_compile_options is preferable since it allow to apply specific settings per target avoiding
+having global settings affecting multiple targets.
+
+Question 3 - INTERFACE libraries
+What is an INTERFACE library , dna does it produce a compiled library artifact?
+An INTERFACE library is a logical target that can carry usage requirements (e.g. include directories, compile options
+,preprocessor definitions, link dependencies) for the targets that link to it. It does not produce a compiled binary
+artifact on its own and does not appear as a buildable library target in the generated build system.
+
+Question 4 - Warnings as errors
+Why might enabling -Werror globally cause problems with third-party libraries?
+This is kind of a strict policy if enabled build output may come with errors due to warnings in the
+code coming from third-party which is not under our control. A good option is to enable that on the pieces of code
+where the ownership belongs to us.
+
+Question 5 - Compiler identification
+What is the difference between CMAKE_CXX_COMPILER_ID and CMAKE_CXX_COMPILER_VERSION?
+The difference is obvious and it comes from the exact name of those , CMAKE_CXX_COMPILER_ID is a string that identifies
+the compiler that is being used (e.g. "GNU", "Clang", "MSVC") while CMAKE_CXX_COMPILER_VERSION is a string that contains
+the version number of the compiler.
+
+B.4. Answer the architectural design questions
+
+Question A — Dependency semantics
+
+Why do we consume an INTERFACE library through target_link_libraries() instead of add_dependencies()
+target_link_libraries is used in order to propagate usage requirements e.g. include directories, compile options,
+compile definitions etc. whereas add_dependencies only sets build-order edges between top-level targets without
+propagating any compilation or linking flags.
+For an INTERFACE library add_dependencies does almost nothing useful because an INTERFACE target has no compiled
+build artifact of its own and no usage requirements flow through it.
+
+Question B — Transitive compiler options
+If storage_engine consumes compiler_warnings privately, will storage_node automatically inherit those warning flags when
+compiling its own source files?
+No it will not in order to inherit those we have to use PUBLIC or INTERFACE visibility when linking to storage_engine.
+Public or Interface will propagate the usage requirements to the targets that link to it, while PRIVATE will not.
+
+Question C — Third-party integration
+Suppose we integrate GoogleTest through FetchContent in checkpoint 1.4.
+Why is our INTERFACE warning library preferable to globally enabling warning flags and -Werror through add_compile_options()?
+
+Using an INTERFACE library allows us to control and propagate warning settings in a more granular and maintainable way.
+Instead of applying warnings globally, we can define them in a centralized location and only enable them for targets
+that need them, avoiding potential issues with third-party code.
