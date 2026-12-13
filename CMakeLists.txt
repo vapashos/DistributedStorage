@@ -1,8 +1,6 @@
 # Project configuration
 cmake_minimum_required(VERSION "3.24")
 project("DistributedStorage" VERSION "0.1.0" LANGUAGES CXX)
-set (CMAKE_CXX_STANDARD_REQUIRED ON)
-set (CMAKE_CXX_EXTENSIONS OFF)
 
 # define list of allowable compilers otherwise throw an error
 set (allowed_compilers "Clang" "AppleClang" "GNU")
