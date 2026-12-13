@@ -26,3 +26,14 @@ It is going to be built step by step, starting with a simple key-value store and
     ```bash
     cmake --build build/macos-clang-debug
     ```
+
+## Options
+User ENABLE_WARNINGS_AS_ERRORS to treat warnings as errors. This option is disabled by default.
+e.g.
+```bash
+cmake -S . -B build/macos-clang-debug \
+-DCMAKE_CXX_COMPILER=clang++ \
+-DCMAKE_BUILD_TYPE=Debug \
+-DENABLE_WARNINGS_AS_ERRORS=ON \
+-G Ninja
+```
